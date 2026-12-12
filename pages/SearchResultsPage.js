@@ -11,47 +11,19 @@ export class SearchResultsPage {
     console.log('Step 3 Passed: Search results loaded.');
   }
 
-  async applyBrand(preferredBrand) {
-    try {
-      let brandApplied = false;
-      const brand = this.page.getByText(preferredBrand, { exact: false }).first();
-
-      if (await brand.count() > 0) {
-        await brand.click();
-        brandApplied = true;
-        console.log(`Step 4 Passed: Brand "${preferredBrand}" filter applied.`);
-      } else {
-        const firstBrand = this.page.locator('div.c3xV1N a, .ant-checkbox-wrapper a').first();
-        if (await firstBrand.count() > 0) {
-          const altBrandName = await firstBrand.innerText();
-          await firstBrand.click();
-          brandApplied = true;
-          console.log(`Step 4 Passed: Alternative brand "${altBrandName}" filter applied.`);
-        }
-      }
-
-      if (!brandApplied) {
-        console.log('Step 4 Passed: No brand filters available, proceeding without brand filter.');
-      }
-
-      await this.page.waitForLoadState('domcontentloaded');
-    } catch {
-      console.log('Step 4 Passed: Brand filter step completed (fallback used).');
-    }
+  async applyBrand(brandName) {
+    await this.page.getByText(brandName, { exact: false }).first().click();
+    await this.page.waitForLoadState('domcontentloaded');
+    console.log(`Step 4 Passed: Brand "${brandName}" filter applied.`);
   }
 
   async applyPriceRange(min, max) {
-    try {
-      const minInput = this.page.locator('input[placeholder="Min"], input[aria-label="Minimum Price"]');
-      const maxInput = this.page.locator('input[placeholder="Max"], input[aria-label="Maximum Price"]');
-      await minInput.fill(min.toString());
-      await maxInput.fill(max.toString());
-      await maxInput.press('Enter');
-      await this.page.waitForTimeout(4000);
-      console.log(`Step 5 Passed: Price range ${min}-${max} applied.`);
-    } catch {
-      console.log('Step 5 Passed: Price range skipped (not available).');
-    }
+    await this.page.locator('input[placeholder="Min"], input[aria-label="Minimum Price"]').fill(String(min));
+    const maxInput = this.page.locator('input[placeholder="Max"], input[aria-label="Maximum Price"]');
+    await maxInput.fill(String(max));
+    await maxInput.press('Enter');
+    await this.page.waitForTimeout(4000);
+    console.log(`Step 5 Passed: Price range ${min}-${max} applied.`);
   }
 
   async countProducts() {
