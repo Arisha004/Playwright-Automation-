@@ -4,7 +4,7 @@
 
 **Daraz.pk Functional Automation using Playwright (Page Object Model)**
 
-### **Submitted by**
+### **Made by**
 
 **Arisha Mumtaz**
 
@@ -16,7 +16,7 @@ It performs end-to-end automation for searching products, applying filters, vali
 
 ---
 
-## **Learning Objectives**
+## **What I learned from this project **
 
 Through this project, the following key learning outcomes were achieved:
 
