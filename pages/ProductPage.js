@@ -1,8 +1,8 @@
 export class ProductPage {
   constructor(page) {
     this.page = page;
-    this.freeShippingLabel = this.page.locator('text="Free Shipping", text="Free delivery", :has-text("Free Delivery")');
-    this.outOfStockLabel = this.page.locator('text="Out of stock", text="Sold Out"');
+    this.freeShippingLabel = page.getByText(/free (shipping|delivery)/i);
+    this.outOfStockLabel = page.getByText(/out of stock|sold out/i);
   }
 
   async hasFreeShipping() {
