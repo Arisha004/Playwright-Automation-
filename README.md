@@ -1,4 +1,4 @@
-## Playwright Automation**
+## **Playwright Automation**
 
 ### **Project Title**
 
@@ -16,7 +16,7 @@ It performs end-to-end automation for searching products, applying filters, vali
 
 ---
 
-## **What I learned from this project **
+## **What I learned from this project**
 
 Through this project, the following key learning outcomes were achieved:
 
